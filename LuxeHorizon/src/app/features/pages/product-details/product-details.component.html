@@ -1,0 +1,64 @@
+@if (APIError) {
+    <h1>Failded to load product</h1>
+}@else {
+    <div class=" mt-[130px] grid grid-cols-1 md:grid-cols-2  ">
+    
+    
+            <owl-carousel-o [options]="customOptions ">
+    
+                @for (src of productDetails.images; track $index) {
+                <ng-template carouselSlide class="" >
+                    <figure class="abd  ">
+                        <img [src]="src" [alt]="src" class="h-[500px]">
+
+                    </figure>
+                </ng-template>
+                 }
+            </owl-carousel-o>
+       
+        <div class="">
+            <h1 class="text-4xl mb-3">{{productDetails.title}}</h1>
+            <p class="mb-8">{{productDetails.description}}</p>
+    
+            <span class="text-main">{{productDetails.category.name}}</span>
+    
+            <p class="text-xl font-semibold">
+                <i class="fa-solid fa-star-sharp" style="color: #FFD43B;"></i> {{ productDetails.price | currency: 'EG ' }}
+            </p> 
+            <button (click)="addToCard(productDetails._id)" class="button w-full">
+            
+                @if (isLoading) {
+                    <i class="fa fa-spin fa-spinner"></i>
+                }@else {
+                    <i class="fa-sharp-duotone fa-solid fa-cart-shopping fa-fade"></i>
+                    <span>  Buy Now</span>
+                }
+                
+               
+            </button>
+        </div>
+    </div>
+    <h2 #related class="text-4xl font-bold my-10 w-[90%] m-auto ">Related Prodcuts</h2>
+    
+        @defer (on viewport(related)) {
+
+                <app-recent-products></app-recent-products>
+                <app-up></app-up>
+            
+        }
+
+}
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
